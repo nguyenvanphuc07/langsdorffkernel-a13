@@ -102,6 +102,11 @@ static void module_load_ei_list(struct module *mod)
 {
 	if (!mod->num_ei_funcs)
 		return;
+	if (!mod->ei_funcs) {
+		pr_warn("%s: ei_funcs NULL with num_ei_funcs=%u, skipping\n",
+			mod->name, mod->num_ei_funcs);
+		return;
+	}
 
 	populate_error_injection_list(mod->ei_funcs,
 				      mod->ei_funcs + mod->num_ei_funcs, mod);
